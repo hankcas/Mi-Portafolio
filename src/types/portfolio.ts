@@ -25,7 +25,7 @@ export interface Stat {
 
 // Only these icon names exist in Skills.tsx and Projects.tsx.
 export type SkillIcon = 'layers' | 'server' | 'cpu' | 'tool' | 'zap'
-export type ProjectIcon = 'navigation' | 'activity' | 'shield' | 'search'
+export type ProjectIcon = 'navigation' | 'activity' | 'shield' | 'wrench'
 
 export interface SkillGroup {
   title: string

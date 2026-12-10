@@ -101,11 +101,13 @@ export const projects: Project[] = [
     facts: ['Agente IA con RAG', '69 pruebas automatizadas', 'Docker + Render'],
   },
   {
-    title: 'Rick & Morty Explorer',
-    description: 'Explorador de personajes que consume una API pública, con búsqueda, filtros por estado y género, paginación y estados de carga y error.',
-    tech: ['React', 'Vite', 'Hooks personalizados', 'API REST', 'CSS Modules'],
-    github: 'https://github.com/hankcas/react-task-manager-app',
-    icon: 'search',
+    title: 'Gestor de Mantenimiento Industrial',
+    description: 'Órdenes de trabajo, máquinas, atrasos y fallas de una planta. El supervisor crea y asigna las órdenes, y el técnico las inicia y las cierra. Tiene una demo para entrar con un clic, sin registrarse.',
+    tech: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Docker'],
+    github: 'https://github.com/hankcas/Gestor-Mantenimiento',
+    demo: 'https://gestor-mantenimiento-industrial.vercel.app',
+    icon: 'wrench',
+    facts: ['88 pruebas automatizadas', 'Roles y permisos', 'Vercel + Neon'],
   },
 ]
 

@@ -19,7 +19,7 @@ Diseño "Aurora" con detalles HUD discretos: degradados suaves en movimiento, ta
 |---|---|---|
 | [Monitor Dashboard Industrial](https://github.com/hankcas/monitor-dashboard-app) | Monitoreo de sensores con umbrales, alarmas y control del sistema | React, Chart.js, Node.js, Express |
 | [API de Gestión de Pólizas](https://github.com/hankcas/polizas_api) | API REST de pólizas y riesgos con reglas de negocio | Java, Spring Boot, JPA |
-| [Rick & Morty Explorer](https://github.com/hankcas/react-task-manager-app) | Explorador de personajes con filtros y paginación | React, Vite |
+| [Gestor de Mantenimiento Industrial](https://github.com/hankcas/Gestor-Mantenimiento) | Órdenes de trabajo, máquinas, atrasos y fallas, con roles de supervisor y técnico | React, Node.js, Express, PostgreSQL |
 
 ## Tecnologías
 

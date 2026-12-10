@@ -1,4 +1,4 @@
-import { Activity, ArrowUpRight, Navigation, Search, ShieldCheck, type LucideIcon } from 'lucide-react'
+import { Activity, ArrowUpRight, Navigation, ShieldCheck, Wrench, type LucideIcon } from 'lucide-react'
 import { projects } from '../data/portfolio'
 import type { Project, ProjectIcon } from '../types/portfolio'
 import { revealDelay } from '../utils/reveal'
@@ -9,7 +9,7 @@ const icons: Record<ProjectIcon, LucideIcon> = {
   navigation: Navigation,
   activity: Activity,
   shield: ShieldCheck,
-  search: Search,
+  wrench: Wrench,
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
