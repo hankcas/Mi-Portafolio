@@ -1,8 +1,11 @@
+import { useEffect, useState } from 'react'
 import { personalInfo } from '../data/portfolio'
 import styles from './Footer.module.css'
 
 export default function Footer() {
-  const year = new Date().getFullYear()
+  // Starts with the year of the build (the one in the pre-rendered HTML).
+  const [year, setYear] = useState(__BUILD_YEAR__)
+  useEffect(() => setYear(new Date().getFullYear()), [])
 
   return (
     <footer className={styles.footer}>

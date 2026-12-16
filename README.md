@@ -38,9 +38,12 @@ src/
 ├── hooks/          # Animaciones: aparición al hacer scroll, título que se escribe, contador
 ├── types/          # Tipos del contenido (si un dato está mal escrito, TypeScript avisa)
 ├── utils/
+├── entry-server.tsx  # Genera el HTML de la página durante el build
 ├── styles/         # Estilos globales y variables de tema
 └── App.tsx
 ```
+
+Al hacer el build, `scripts/prerender.js` escribe la página ya renderizada en `dist/index.html`: el contenido aparece aunque no haya JavaScript y los buscadores lo leen completo.
 
 Para actualizar el contenido solo hay que editar `src/data/portfolio.ts`.
 
@@ -56,7 +59,7 @@ Otros comandos:
 ```bash
 npm run typecheck   # revisa los tipos
 npm run lint        # revisa el código con oxlint
-npm run build       # revisa los tipos y genera la versión de producción
+npm run build       # revisa los tipos, genera la versión de producción y pre-renderiza el HTML
 ```
 
 ## Contacto
