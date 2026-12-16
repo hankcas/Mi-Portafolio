@@ -23,6 +23,7 @@ export const personalInfo: PersonalInfo = {
   phone: '+57 310 241 7932',
   whatsapp: 'https://wa.me/573102417932',
   github: 'https://github.com/hankcas',
+  linkedin: 'https://www.linkedin.com/in/leonardo-castros',
   resume: '/cv-leonardo-castro.pdf',
   location: 'Bogotá, Colombia',
   available: true,
