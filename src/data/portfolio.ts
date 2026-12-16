@@ -20,7 +20,7 @@ export const personalInfo: PersonalInfo = {
     'Mi diferencial: vengo de la Mecatrónica y el IoT, así que llevo datos de sensores reales a interfaces en tiempo real.',
   highlights: ['Mecatrónica', 'IoT', 'Tiempo real'],
   email: 'leo.castro9306@gmail.com',
-  phone: '+57 310 241 7931',
+  phone: '+57 310 241 7932',
   whatsapp: 'https://wa.me/573102417932',
   github: 'https://github.com/hankcas',
   resume: '/cv-leonardo-castro.pdf',
