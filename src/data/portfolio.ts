@@ -143,7 +143,7 @@ export const experience: ExperienceItem[] = [
 ]
 
 export const education: EducationItem[] = [
-  { year: '2025', title: 'Especialización en Desarrollo de Software', institution: 'Profundización en arquitectura de aplicaciones y buenas prácticas' },
+  { year: '2025', title: 'Especialización en Desarrollo de Software', institution: 'Uniminuto — Profundización en arquitectura de aplicaciones y buenas prácticas' },
   { year: '2025', title: 'Bootcamp Fullstack', institution: 'Formación intensiva en React, Node.js, bases de datos y despliegue' },
   { year: '2021', title: 'Ingeniería Mecatrónica', institution: 'Universidad TEINCO — Integración de mecánica, electrónica y programación' },
   { year: '2017', title: 'Tecnólogo en Automatización Mecatrónica', institution: 'SENA — Automatización industrial, PLCs y control de procesos' },
