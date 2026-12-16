@@ -90,6 +90,7 @@ export const projects: Project[] = [
     description: 'Monitoreo de una línea de producción con 4 sensores simulados (temperatura, humedad, presión y consumo), umbrales de alarma, gráfica de tendencia, registro de eventos y encendido/apagado desde una API en Express.',
     tech: ['React', 'Chart.js', 'Node.js', 'Express', 'CSS Modules'],
     github: 'https://github.com/hankcas/monitor-dashboard-app',
+    demo: 'https://monitor-dashboard-app-mu.vercel.app',
     icon: 'activity',
   },
   {
