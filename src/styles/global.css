@@ -266,6 +266,7 @@ img {
   /* Chrome prints gradient layers as solid white, which would cover the text. */
   .aurora,
   body header,
+  body footer,
   button,
   [data-no-print] {
     display: none !important;
