@@ -37,7 +37,7 @@ export const aboutText: string[] = [
 export const stats: Stat[] = [
   { number: '3+', label: 'Años de experiencia' },
   { number: '10+', label: 'Proyectos entregados' },
-  { number: '2', label: 'Títulos profesionales' },
+  { number: '3', label: 'Títulos profesionales' },
   { number: 'IoT', label: 'Hardware + Software' },
 ]
 
