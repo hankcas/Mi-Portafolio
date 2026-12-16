@@ -1,48 +1,39 @@
 import { useEffect, useRef, useState } from 'react'
+import { onEnterScreen } from '../utils/onEnterScreen'
 
 /**
- * Telemetry-style counter: animates a value like "10+" from 0 when the
- * element enters the screen. Values without a number ("IoT") stay as they are.
+ * Telemetry-style counter. The final value (like "10+") is what gets rendered;
+ * counting up from 0 is only a decoration when the element scrolls into view.
+ * Values without a number ("IoT") stay as they are.
  */
-export function useCountUp<T extends HTMLElement>(value: string, duration = 1400) {
+export function useCountUp<T extends HTMLElement>(value: string, duration = 1200) {
   const ref = useRef<T>(null)
-  const match = value.match(/^(\d+)(.*)$/)
-  const target = match ? Number(match[1]) : null
-  const suffix = match ? match[2] : ''
-
-  const [current, setCurrent] = useState(target === null ? value : `0${suffix}`)
+  const [current, setCurrent] = useState(value)
 
   useEffect(() => {
     const el = ref.current
-    if (!el || target === null) return
+    const match = value.match(/^(\d+)(.*)$/)
+    if (!el || !match) return
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      setCurrent(value)
-      return
-    }
-
+    const target = Number(match[1])
     let frame = 0
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      observer.disconnect()
-
+    const stopWatching = onEnterScreen([el], () => {
       const start = performance.now()
       const tick = (now: number) => {
-        const progress = Math.min((now - start) / duration, 1)
+        const progress = Math.min(Math.max((now - start) / duration, 0), 1)
         const eased = 1 - Math.pow(1 - progress, 3) // ease-out
-        setCurrent(`${Math.round(target * eased)}${suffix}`)
+        setCurrent(`${Math.round(target * eased)}${match[2]}`)
         if (progress < 1) frame = requestAnimationFrame(tick)
       }
       frame = requestAnimationFrame(tick)
-    }, { threshold: 0.6 })
+    })
 
-    observer.observe(el)
     return () => {
-      observer.disconnect()
+      stopWatching()
       cancelAnimationFrame(frame)
+      setCurrent(value)
     }
-  }, [value, target, suffix, duration])
+  }, [value, duration])
 
   return { ref, current }
 }

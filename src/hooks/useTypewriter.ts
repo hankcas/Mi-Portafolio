@@ -1,34 +1,27 @@
 import { useEffect, useState } from 'react'
-
-interface TypewriterOptions {
-  /** Milliseconds between letters. */
-  speed?: number
-  /** Milliseconds to wait before the first letter. */
-  startDelay?: number
-}
+import { prefersReducedMotion } from '../utils/onEnterScreen'
 
 /**
- * Reveals `text` one letter at a time. Returns the visible part and
- * whether it finished. With "reduce motion" on, the full text shows at once.
+ * Reveals `text` one letter at a time (`speed` = milliseconds per letter).
+ * The full text is the initial value, so it is there before JavaScript runs.
+ * Letters follow the clock, so a slow or hidden tab never stays half-typed.
  */
-export function useTypewriter(text: string, { speed = 70, startDelay = 400 }: TypewriterOptions = {}) {
-  const prefersReducedMotion =
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  const [count, setCount] = useState(prefersReducedMotion ? text.length : 0)
+export function useTypewriter(text: string, speed = 35) {
+  const [count, setCount] = useState(text.length)
 
   useEffect(() => {
-    if (prefersReducedMotion) return
+    if (prefersReducedMotion()) return
 
-    let timer: number
-    const typeNext = (i: number) => {
-      setCount(i)
-      if (i < text.length) timer = window.setTimeout(() => typeNext(i + 1), speed)
+    const start = performance.now()
+    const type = () => {
+      const letters = Math.min(Math.floor((performance.now() - start) / speed), text.length)
+      setCount(letters)
+      if (letters === text.length) window.clearInterval(timer)
     }
-    timer = window.setTimeout(() => typeNext(1), startDelay)
+    const timer = window.setInterval(type, speed)
 
-    return () => window.clearTimeout(timer)
-  }, [text, speed, startDelay, prefersReducedMotion])
+    return () => window.clearInterval(timer)
+  }, [text, speed])
 
-  return { typed: text.slice(0, count), done: count >= text.length }
+  return { typed: text.slice(0, count), rest: text.slice(count) }
 }

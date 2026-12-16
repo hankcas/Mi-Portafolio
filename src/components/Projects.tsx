@@ -22,7 +22,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       style={revealDelay(index, 120)}
     >
       {/* HUD detail: targeting corners, only on project cards */}
-      <span className={styles.corners} aria-hidden="true" />
+      <span className={styles.corners} aria-hidden="true" data-no-print />
 
       <div className={styles.body}>
         <div className={styles.top}>
@@ -70,7 +70,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       {project.image && (
         <figure className={styles.media}>
-          <img src={project.image.src} alt={project.image.alt} loading="lazy" width={560} height={895} />
+          <img src={project.image.src} alt={project.image.alt} width={560} height={895} />
           {project.image.credit && <figcaption>{project.image.credit}</figcaption>}
         </figure>
       )}

@@ -278,6 +278,12 @@
   pointer-events: none;
 }
 
+@media print {
+  .media::after {
+    display: none;
+  }
+}
+
 .media figcaption {
   position: absolute;
   right: 0.5rem;

@@ -219,29 +219,81 @@ img {
   margin-bottom: var(--space-lg);
 }
 
-/* ---------- Reveal on scroll (see useRevealOnScroll) ---------- */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.8s var(--ease),
-    transform 0.8s var(--ease);
-  transition-delay: var(--reveal-delay, 0ms);
+/* ---------- Entrance on scroll (see useRevealOnScroll) ----------
+   Content is always visible. The animation is a decoration and never goes
+   below 40% opacity, so a capture taken halfway is still readable. */
+.is-entering {
+  animation: enter 0.8s var(--ease) var(--reveal-delay, 0ms) backwards;
 }
 
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
+@keyframes enter {
+  from { opacity: 0.4; transform: translateY(28px); }
 }
 
 /* ---------- Accessibility: respect "reduce motion" ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
+    animation: none !important;
+    transition: none !important;
   }
   html { scroll-behavior: auto; }
-  [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ---------- Print / "save as PDF" ----------
+   Printers skip backgrounds: use the light colors and no background effects. */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    --bg: #FFFFFF;
+    --text: #0E1726;
+    --text-secondary: #46566B;
+    --muted: #6A7A90;
+    --accent: #0891B2;
+    --accent-2: #7C3AED;
+    --accent-soft: rgba(8, 145, 178, 0.10);
+    --glass: #FFFFFF;
+    --glass-border: rgba(14, 23, 38, 0.2);
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Chrome prints gradient layers as solid white, which would cover the text. */
+  .aurora,
+  body header,
+  button,
+  [data-no-print] {
+    display: none !important;
+  }
+
+  *, *::before, *::after {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .gradient-text {
+    background: none;
+    color: var(--accent);
+  }
+
+  article, li, h2, h3 {
+    break-inside: avoid;
+  }
+
+  a {
+    color: var(--text) !important;
+  }
+
+  .section-label {
+    display: block;
+  }
+
+  h2, .section-label {
+    break-after: avoid;
+  }
 }
