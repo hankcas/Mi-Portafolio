@@ -1,7 +1,8 @@
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { personalInfo } from '../data/portfolio'
 import { revealDelay } from '../utils/reveal'
 import GithubIcon from './GithubIcon'
+import LinkedinIcon from './LinkedinIcon'
 import styles from './Contact.module.css'
 
 const githubUser = personalInfo.github.split('/').pop()
@@ -44,16 +45,35 @@ export default function Contact() {
             <ArrowUpRight size={16} aria-hidden="true" className={styles.arrow} />
           </a>
           <a
-            href={`tel:${personalInfo.phone.replace(/\s/g, '')}`}
+            href={personalInfo.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
             className={styles.card}
             data-reveal
             style={revealDelay(3)}
           >
-            <Phone size={20} aria-hidden="true" className={styles.icon} />
-            <span className={styles.label}>Teléfono</span>
+            <MessageCircle size={20} aria-hidden="true" className={styles.icon} />
+            <span className={styles.label}>WhatsApp</span>
             <span className={styles.value}>{personalInfo.phone}</span>
             <ArrowUpRight size={16} aria-hidden="true" className={styles.arrow} />
           </a>
+          {personalInfo.linkedin && (
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.card}
+              data-reveal
+              style={revealDelay(4)}
+            >
+              <span className={styles.icon}>
+                <LinkedinIcon size={20} />
+              </span>
+              <span className={styles.label}>LinkedIn</span>
+              <span className={styles.value}>{personalInfo.name}</span>
+              <ArrowUpRight size={16} aria-hidden="true" className={styles.arrow} />
+            </a>
+          )}
         </div>
       </div>
     </section>

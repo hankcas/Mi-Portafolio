@@ -1,4 +1,4 @@
-import { ArrowUpRight, Cpu, Layers } from 'lucide-react'
+import { ArrowUpRight, Cpu, Download, Layers } from 'lucide-react'
 import { personalInfo } from '../data/portfolio'
 import { useTypewriter } from '../hooks/useTypewriter'
 import profileImg from '../assets/profile.webp'
@@ -51,6 +51,9 @@ export default function Hero() {
             </a>
             <a href="#contacto" className={`${styles.btnSecondary} glass`}>
               Hablemos
+            </a>
+            <a href={personalInfo.resume} download className={`${styles.btnSecondary} glass`}>
+              Descargar hoja de vida <Download size={17} aria-hidden="true" />
             </a>
           </div>
         </div>

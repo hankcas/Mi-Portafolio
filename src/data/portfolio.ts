@@ -21,7 +21,9 @@ export const personalInfo: PersonalInfo = {
   highlights: ['Mecatrónica', 'IoT', 'Tiempo real'],
   email: 'leo.castro9306@gmail.com',
   phone: '+57 310 241 7931',
+  whatsapp: 'https://wa.me/573102417932',
   github: 'https://github.com/hankcas',
+  resume: '/cv-leonardo-castro.pdf',
   location: 'Bogotá, Colombia',
   available: true,
 }
