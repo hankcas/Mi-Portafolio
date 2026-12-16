@@ -236,7 +236,8 @@
   position: relative;
   justify-self: center;
   width: min(100%, 340px);
-  animation: rise 1s var(--ease) 0.3s both;
+  /* Only moves, never fades: the photo is sharp from the first frame. */
+  animation: rise-photo 0.8s var(--ease) both;
 }
 
 .ring {
@@ -244,6 +245,10 @@
   aspect-ratio: 1;
   border-radius: 50%;
   padding: 10px;
+}
+
+@keyframes rise-photo {
+  from { transform: translateY(18px); }
 }
 
 /* Rotating aurora ring + soft glow behind the photo */
@@ -334,6 +339,10 @@
   .visual {
     order: -1;
     width: min(62vw, 240px);
+  }
+
+  .ring::after {
+    opacity: 0.3;
   }
 
   .summary,

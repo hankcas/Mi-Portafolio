@@ -64,6 +64,7 @@ export default function Hero() {
               className={styles.photo}
               width={640}
               height={640}
+              fetchPriority="high"
             />
           </div>
           <span className={`${styles.chip} ${styles.chipTop} glass`}>
