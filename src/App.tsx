@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -11,32 +11,27 @@ import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import { useRevealOnScroll } from './hooks/useRevealOnScroll'
 
-function getInitialDarkMode(): boolean {
-  try {
-    const saved = localStorage.getItem('theme')
-    if (saved) return saved === 'dark'
-  } catch {
-    // localStorage can be blocked (private mode); fall back to the system theme.
-  }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-}
-
 function App() {
-  const [darkMode, setDarkMode] = useState(getInitialDarkMode)
+  // The inline script in index.html already applied the theme. The pre-rendered
+  // HTML cannot know it, so the button icon is synced right after loading.
+  const [darkMode, setDarkMode] = useState(false)
 
-  useEffect(() => {
-    const theme = darkMode ? 'dark' : 'light'
-    document.documentElement.setAttribute('data-theme', theme)
-    try {
-      localStorage.setItem('theme', theme)
-    } catch {
-      // Ignore: the theme still works for this visit.
-    }
-  }, [darkMode])
+  useLayoutEffect(() => {
+    setDarkMode(document.documentElement.dataset.theme === 'dark')
+  }, [])
 
   useRevealOnScroll()
 
-  const toggleTheme = () => setDarkMode(prev => !prev)
+  const toggleTheme = () => {
+    const theme = darkMode ? 'light' : 'dark'
+    setDarkMode(!darkMode)
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem('theme', theme)
+    } catch {
+      // localStorage can be blocked (private mode): the theme still works for this visit.
+    }
+  }
 
   return (
     <>

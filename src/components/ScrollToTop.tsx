@@ -11,7 +11,7 @@ export default function ScrollToTop() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const scrollUp = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+  const scrollUp = () => window.scrollTo({ top: 0 }) // smooth or instant: see global.css
 
   return (
     <button

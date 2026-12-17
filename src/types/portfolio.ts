@@ -13,7 +13,13 @@ export interface PersonalInfo {
   highlights: string[]
   email: string
   phone: string
+  /** WhatsApp chat link (https://wa.me/<number>). */
+  whatsapp: string
   github: string
+  /** LinkedIn profile URL. While it is missing, its card is not shown. */
+  linkedin?: string
+  /** Resume PDF, served from /public. */
+  resume: string
   location: string
   available: boolean
 }

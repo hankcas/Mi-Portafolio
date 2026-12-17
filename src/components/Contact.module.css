@@ -49,6 +49,11 @@
   .links {
     grid-template-columns: 1.45fr 1fr 1fr;
   }
+
+  /* With LinkedIn there are four cards: two rows of two. */
+  .links:has(> :nth-child(4)) {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .card {

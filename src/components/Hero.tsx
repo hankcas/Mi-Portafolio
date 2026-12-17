@@ -1,16 +1,16 @@
-import { ArrowUpRight, Cpu, Layers } from 'lucide-react'
+import { ArrowUpRight, Cpu, Download, Layers } from 'lucide-react'
 import { personalInfo } from '../data/portfolio'
 import { useTypewriter } from '../hooks/useTypewriter'
 import profileImg from '../assets/profile.webp'
 import styles from './Hero.module.css'
 
 export default function Hero() {
-  const { typed, done } = useTypewriter(personalInfo.title)
+  const { typed, rest } = useTypewriter(personalInfo.title)
 
   return (
     <section id="inicio" className={styles.hero}>
       {/* HUD detail: subtle grid, only in the hero */}
-      <div className={styles.grid} aria-hidden="true" />
+      <div className={styles.grid} aria-hidden="true" data-no-print />
 
       <div className={styles.inner}>
         <div className={styles.content}>
@@ -25,12 +25,10 @@ export default function Hero() {
 
           {/* Screen readers get the full title; the typed letters are visual only. */}
           <h1 className={styles.title} aria-label={personalInfo.title}>
-            <span className={styles.titleGhost} aria-hidden="true">
-              {personalInfo.title}
-            </span>
-            <span className={styles.titleTyped} aria-hidden="true">
+            <span aria-hidden="true">
               <span className="gradient-text">{typed}</span>
-              <span className={`${styles.caret} ${done ? styles.caretDone : ''}`} />
+              <span className={styles.caret} />
+              {rest && <span className={styles.pending}>{rest}</span>}
             </span>
           </h1>
 
@@ -52,6 +50,9 @@ export default function Hero() {
             <a href="#contacto" className={`${styles.btnSecondary} glass`}>
               Hablemos
             </a>
+            <a href={personalInfo.resume} download className={`${styles.btnSecondary} glass`}>
+              Descargar hoja de vida <Download size={17} aria-hidden="true" />
+            </a>
           </div>
         </div>
 
@@ -63,6 +64,7 @@ export default function Hero() {
               className={styles.photo}
               width={640}
               height={640}
+              fetchPriority="high"
             />
           </div>
           <span className={`${styles.chip} ${styles.chipTop} glass`}>

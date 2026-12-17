@@ -20,22 +20,26 @@ export const personalInfo: PersonalInfo = {
     'Mi diferencial: vengo de la Mecatrónica y el IoT, así que llevo datos de sensores reales a interfaces en tiempo real.',
   highlights: ['Mecatrónica', 'IoT', 'Tiempo real'],
   email: 'leo.castro9306@gmail.com',
-  phone: '+57 310 241 7931',
+  phone: '+57 310 241 7932',
+  whatsapp: 'https://wa.me/573102417932',
   github: 'https://github.com/hankcas',
+  linkedin: 'https://www.linkedin.com/in/leonardo-castros',
+  resume: '/cv-leonardo-castro.pdf',
   location: 'Bogotá, Colombia',
   available: true,
 }
 
 export const aboutText: string[] = [
   'Soy Leonardo Castro, Full Stack Developer con formación en Ingeniería Mecatrónica. Esa combinación me permite pensar en sistemas completos: desde el sensor que captura un dato hasta la interfaz que lo muestra en tiempo real.',
-  'He trabajado con startups y empresas construyendo plataformas web con React y Node.js, dashboards de monitoreo en tiempo real y APIs REST en Node.js y Java. Me apasiona encontrar el punto donde la tecnología resuelve un problema real.',
+  'Pasé de mantener máquinas y programar PLCs en una planta industrial a desarrollar software: primero en una agencia digital con React, Vue.js y Node.js, y hoy en proyectos propios y como freelance.',
+  'Desarrollo software para operaciones reales, desde la base de datos hasta la pantalla: una plataforma de monitoreo de flotas conectada a Wialon (Navexa), un gestor de órdenes de mantenimiento industrial y una API de pólizas con un agente de IA. Trabajo con React, Node.js, Python y Java.',
   'Actualmente profundizando en inteligencia artificial y arquitecturas cloud.',
 ]
 
 export const stats: Stat[] = [
-  { number: '3+', label: 'Años de experiencia' },
+  { number: '4+', label: 'Años de experiencia' },
   { number: '10+', label: 'Proyectos entregados' },
-  { number: '2', label: 'Títulos profesionales' },
+  { number: '3', label: 'Títulos profesionales' },
   { number: 'IoT', label: 'Hardware + Software' },
 ]
 
@@ -88,6 +92,7 @@ export const projects: Project[] = [
     description: 'Monitoreo de una línea de producción con 4 sensores simulados (temperatura, humedad, presión y consumo), umbrales de alarma, gráfica de tendencia, registro de eventos y encendido/apagado desde una API en Express.',
     tech: ['React', 'Chart.js', 'Node.js', 'Express', 'CSS Modules'],
     github: 'https://github.com/hankcas/monitor-dashboard-app',
+    demo: 'https://monitor-dashboard-app-mu.vercel.app',
     icon: 'activity',
   },
   {
@@ -139,7 +144,7 @@ export const experience: ExperienceItem[] = [
 ]
 
 export const education: EducationItem[] = [
-  { year: '2025', title: 'Especialización en Desarrollo de Software', institution: 'Profundización en arquitectura de aplicaciones y buenas prácticas' },
+  { year: '2025', title: 'Especialización en Desarrollo de Software', institution: 'Uniminuto — Profundización en arquitectura de aplicaciones y buenas prácticas' },
   { year: '2025', title: 'Bootcamp Fullstack', institution: 'Formación intensiva en React, Node.js, bases de datos y despliegue' },
   { year: '2021', title: 'Ingeniería Mecatrónica', institution: 'Universidad TEINCO — Integración de mecánica, electrónica y programación' },
   { year: '2017', title: 'Tecnólogo en Automatización Mecatrónica', institution: 'SENA — Automatización industrial, PLCs y control de procesos' },

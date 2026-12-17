@@ -102,6 +102,14 @@
   white-space: nowrap;
 }
 
+/* Printers skip backgrounds, so gradient text needs a real color. */
+@media print {
+  .number {
+    background: none;
+    color: var(--accent);
+  }
+}
+
 @media (max-width: 820px) {
   .grid {
     grid-template-columns: 1fr;
