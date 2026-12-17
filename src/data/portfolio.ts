@@ -31,7 +31,8 @@ export const personalInfo: PersonalInfo = {
 
 export const aboutText: string[] = [
   'Soy Leonardo Castro, Full Stack Developer con formación en Ingeniería Mecatrónica. Esa combinación me permite pensar en sistemas completos: desde el sensor que captura un dato hasta la interfaz que lo muestra en tiempo real.',
-  'He trabajado con startups y empresas construyendo plataformas web con React y Node.js, dashboards de monitoreo en tiempo real y APIs REST en Node.js y Java. Me apasiona encontrar el punto donde la tecnología resuelve un problema real.',
+  'Pasé de mantener máquinas y programar PLCs en una planta industrial a desarrollar software: primero en una agencia digital con React, Vue.js y Node.js, y hoy en proyectos propios y como freelance.',
+  'Desarrollo software para operaciones reales, desde la base de datos hasta la pantalla: una plataforma de monitoreo de flotas conectada a Wialon (Navexa), un gestor de órdenes de mantenimiento industrial y una API de pólizas con un agente de IA. Trabajo con React, Node.js, Python y Java.',
   'Actualmente profundizando en inteligencia artificial y arquitecturas cloud.',
 ]
 
