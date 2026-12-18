@@ -132,7 +132,7 @@ export const experience: ExperienceItem[] = [
   {
     period: 'Ago 2024 – Jun 2025',
     title: 'Desarrollador Full Stack Jr',
-    company: 'Agencia Digital Avanza',
+    company: 'Avanzar Digital',
     description: 'Desarrollo frontend con React y Vue.js, backend con Node.js y Express. Metodología Scrum con sprints semanales y despliegues continuos.',
   },
   {
