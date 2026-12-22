@@ -1,5 +1,7 @@
 # Portafolio · Leonardo Castro
 
+[![CI](https://github.com/hankcas/Mi-Portafolio/actions/workflows/ci.yml/badge.svg)](https://github.com/hankcas/Mi-Portafolio/actions/workflows/ci.yml)
+
 Portafolio personal de **Eyder Leonardo Castro Ortiz**, Full Stack Developer con base en Ingeniería Mecatrónica e IoT. Reúne mi experiencia, habilidades y proyectos, con modo claro y oscuro.
 
 Diseño "Aurora" con detalles HUD discretos: degradados suaves en movimiento, tarjetas de vidrio, animaciones al hacer scroll, título que se escribe solo, cifras tipo telemetría y esquinas tipo mira en los proyectos. Respeta la opción del sistema "reducir movimiento".
