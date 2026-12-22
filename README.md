@@ -19,6 +19,7 @@ Diseño "Aurora" con detalles HUD discretos: degradados suaves en movimiento, ta
 
 | Proyecto | Descripción | Tecnologías |
 |---|---|---|
+| [Navexa · Monitoreo de flotas](https://github.com/hankcas/Navexa) | Monitoreo de flotas con la API de rastreo Wialon: mapa en vivo, historial de recorridos, exportación a CSV y roles | React, TypeScript, FastAPI, PostgreSQL |
 | [Monitor Dashboard Industrial](https://github.com/hankcas/monitor-dashboard-app) | Monitoreo de sensores con umbrales, alarmas y control del sistema | React, Chart.js, Node.js, Express |
 | [API de Gestión de Pólizas](https://github.com/hankcas/polizas_api) | API REST de pólizas y riesgos con reglas de negocio | Java, Spring Boot, JPA |
 | [Gestor de Mantenimiento Industrial](https://github.com/hankcas/Gestor-Mantenimiento) | Órdenes de trabajo, máquinas, atrasos y fallas, con roles de supervisor y técnico | React, Node.js, Express, PostgreSQL |
@@ -68,3 +69,7 @@ npm run build       # revisa los tipos, genera la versión de producción y pre-
 
 - GitHub: [hankcas](https://github.com/hankcas)
 - Correo: leo.castro9306@gmail.com
+
+## Licencia
+
+[MIT](LICENSE)
